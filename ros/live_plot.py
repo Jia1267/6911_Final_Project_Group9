@@ -36,7 +36,8 @@ class LivePlot(Node):
         self.err = []          # (arc length along ground truth, odom error)
         self.rays = []         # (color, x0, y0, x1, y1)
         self.counts = {c: 0 for c in NAMES}
-        self.pose = None       # latest odometry x, y, yaw
+        self.pose = None       # latest odometry x, y, yaw, in the world frame
+        self.anchor = None     # (world start pose, first odometry pose)
         self.gt = None
         self.dist = 0.0
         self._fig()
@@ -88,9 +89,21 @@ class LivePlot(Node):
         return True
 
     def on_odom(self, msg):
+        # /odom starts at (0, 0, 0); the robot spawns elsewhere. Anchor the first
+        # odometry pose at the ground-truth pose, as extract_bag.py does.
         p = msg.pose.pose
-        self.pose = (p.position.x, p.position.y, yaw_of(p.orientation))
-        self._push(self.odom_xy, p.position.x, p.position.y)
+        raw = (p.position.x, p.position.y, yaw_of(p.orientation))
+        if self.anchor is None:
+            if self.gt is None:
+                return
+            self.anchor = (self.gt, raw)
+        (gx, gy, gth), (ox, oy, oth) = self.anchor
+        c, s = math.cos(oth), math.sin(oth)
+        dx, dy = raw[0] - ox, raw[1] - oy
+        lx, ly = c * dx + s * dy, -s * dx + c * dy      # motion in the first odom frame
+        c, s = math.cos(gth), math.sin(gth)
+        self.pose = (gx + c * lx - s * ly, gy + s * lx + c * ly, gth + raw[2] - oth)
+        self._push(self.odom_xy, self.pose[0], self.pose[1])
 
     def on_gt(self, msg):
         p = msg.pose
@@ -99,7 +112,7 @@ class LivePlot(Node):
             step = math.hypot(x - self.gt[0], y - self.gt[1])
             if step < 0.6:          # same jump filter as extract_bag.py
                 self.dist += step
-        self.gt = (x, y)
+        self.gt = (x, y, yaw_of(p.orientation))
         if self._push(self.gt_xy, x, y) and self.pose is not None:
             err = math.hypot(self.pose[0] - x, self.pose[1] - y)
             self.err.append((self.dist, err))
