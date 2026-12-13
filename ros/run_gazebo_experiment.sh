@@ -63,40 +63,41 @@ wait_topic() {  # wait_topic <topic> <timeout_s>
   echo "[run] timed out waiting for $1 (see $OUT/sim.log)"; exit 1
 }
 
-# Bring the Gazebo window to the front and record just that window.
-# RECORD_VIDEO=1. The window is an X11 client (QT_QPA_PLATFORM=xcb), so ffmpeg
-# x11grab can see it even when the desktop itself is Wayland.
+# Record the live-plot window, not Gazebo. Gazebo's 3D view is OpenGL, and
+# x11grab stores the empty rectangle under that window, which is a black video.
+# The plot is an ordinary Tk window, so the same grab records the lines as
+# they are drawn. The grab is a fixed screen rectangle: leave this window
+# uncovered for the whole run.
 start_recording() {
   [[ "${RECORD_VIDEO:-0}" == 1 ]] || return 0
   command -v xdotool >/dev/null && command -v ffmpeg >/dev/null || {
     echo "[run] xdotool and ffmpeg are required for RECORD_VIDEO"; exit 1
   }
-  echo "[run] waiting for the Gazebo window"
+  echo "[run] waiting for the Graph-SLAM live window"
   local id=""
-  for _ in $(seq 90); do
-    id="$(xdotool search --name 'Gazebo' 2>/dev/null | head -1 || true)"
+  for _ in $(seq 60); do
+    id="$(xdotool search --name 'Graph-SLAM live' 2>/dev/null | head -1 || true)"
     [[ -n "$id" ]] && break
     sleep 1
   done
-  local X=0 Y=0 W=1280 H=720
-  if [[ -n "$id" ]]; then
-    echo "[run] raising Gazebo window $id"
-    xdotool windowactivate "$id" || true
-    xdotool windowraise "$id" || true
-    xdotool windowmove "$id" 40 40 || true
-    xdotool windowsize "$id" 1280 720 || true
-    sleep 1
-    eval "$(xdotool getwindowgeometry --shell "$id")"
-    X=${X:-0}; Y=${Y:-0}; W=${WIDTH:-1280}; H=${HEIGHT:-720}
-  else
-    echo "[run] Gazebo window not found; recording 1280x720 at the screen origin"
+  if [[ -z "$id" ]]; then
+    echo "[run] live plot window not found (see $OUT/live_plot.log)"; exit 1
   fi
+  echo "[run] raising live plot window $id"
+  xdotool windowactivate "$id" || true
+  xdotool windowraise "$id" || true
+  xdotool windowmove "$id" 40 40 || true
+  xdotool windowsize "$id" 1280 720 || true
+  sleep 1
+  eval "$(xdotool getwindowgeometry --shell "$id")"
+  local OX=$X OY=$Y W=$WIDTH H=$HEIGHT
   W=$((W - W % 2)); H=$((H - H % 2))
-  local video="$OUT/gazebo.mp4"
-  echo "[run] recording ${W}x${H} at +${X},${Y} -> $video"
+  local video="$OUT/live_plot.mp4"
+  echo "[run] recording the live plot ${W}x${H} at +${OX},${OY} -> $video"
+  echo "[run] leave this window in place and uncovered; the recorder does not follow it"
   ffmpeg -y -loglevel warning \
     -f x11grab -draw_mouse 0 -framerate 15 \
-    -video_size "${W}x${H}" -i "${DISPLAY}.0+${X},${Y}" \
+    -video_size "${W}x${H}" -i "${DISPLAY}.0+${OX},${OY}" \
     -c:v libx264 -pix_fmt yuv420p -preset veryfast -crf 23 \
     "$video" >"$OUT/record.log" 2>&1 &
   REC_PID=$!
@@ -108,11 +109,14 @@ start_bg sim ros2 launch prob_rob_labs turtlebot3_among_landmarks_launch.py
 wait_topic /tb3/ground_truth/pose 120
 wait_topic /vision_red/corners 120
 sleep 5
-start_recording
 
-echo "[run] starting landmark observer and rosbag"
+echo "[run] starting landmark observer and the live plot"
 cd "$HERE"
 start_bg observer python3 landmark_observer.py --ros-args -p use_sim_time:=true
+start_bg live_plot python3 live_plot.py --ros-args -p use_sim_time:=true
+start_recording
+
+echo "[run] starting rosbag"
 start_bg bag ros2 bag record -o "$OUT/bag" \
   /odom /tb3/ground_truth/pose /tf_static /cmd_vel \
   /landmark_red/measurement /landmark_green/measurement \
