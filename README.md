@@ -20,7 +20,6 @@ then jointly estimates the trajectory and the four landmark positions.
 | `results/experiments/` | Sweep table and plots. |
 | `results/gazebo/run_2laps/` | Gazebo run 1, used in the report: bag, logs, `run.npz`, figures, results. |
 | `results/gazebo/run_verify/`, `run_final_check/` | Two repeat runs (repeatability table). `run_final_check` was produced by the one-command script with no manual steps. |
-| `report/` | `Final_Report.docx`; `build_report.py` regenerates it from the results. |
 
 ## Running in the lab environment (WSL Ubuntu 24.04, ROS 2 Jazzy, `~/ros2_ws` with `prob_rob_labs`)
 
