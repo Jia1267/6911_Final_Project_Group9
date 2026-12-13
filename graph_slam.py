@@ -330,6 +330,56 @@ def rmse(poses, gt):
     return math.sqrt(np.mean(np.sum((poses[:, :2] - gt[:, :2]) ** 2, axis=1)))
 
 
+def path_distance(poses):
+    """Arc length of a pose sequence, in meters, starting at 0."""
+    step = np.linalg.norm(np.diff(poses[:, :2], axis=0), axis=1)
+    return np.concatenate([[0.0], np.cumsum(step)])
+
+
+def circuit_end_index(poses, reach=0.45):
+    """Pose index where the robot reaches the first waypoint for the second time.
+
+    Waypoints are visited in order. The spin at the fourth corner is included;
+    the second arrival at the first corner is the start of the next circuit.
+    """
+    wi, armed, hits = 0, True, []
+    for i, p in enumerate(poses):
+        wx, wy = WAYPOINTS[wi % len(WAYPOINTS)]
+        dist = math.hypot(p[0] - wx, p[1] - wy)
+        if armed and dist < reach:
+            hits.append(i)
+            wi += 1
+            armed = False
+            if len(hits) == len(WAYPOINTS) + 1:
+                return hits[-1]
+        elif dist > reach * 2.2:
+            armed = True
+    return None
+
+
+def return_sightings(obs, min_gap=80):
+    """Pose index of the first sighting after each landmark's longest gap."""
+    marks = {}
+    for li, name in enumerate(NAMES):
+        k = np.sort(obs[obs[:, 1] == li, 0].astype(int))
+        if len(k) < 2:
+            continue
+        gaps = np.diff(k)
+        j = int(np.argmax(gaps))
+        if gaps[j] >= min_gap:
+            marks[name] = int(k[j + 1])
+    return marks
+
+
+def prefix_odom_error(odom, obs, n):
+    """Odometry-average landmark error using only poses and sightings before n."""
+    seen_obs = obs[obs[:, 0] < n]
+    naive = odom_average(odom[:n], seen_obs)
+    _, seen = first_sighting(odom[:n], seen_obs)
+    err = np.linalg.norm(naive - GT_LM, axis=1)
+    return np.where(seen, err, np.nan)
+
+
 # --------------------------------------------------------------------- report
 def run(data, out, snapshot=40, label=''):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
@@ -341,9 +391,16 @@ def run(data, out, snapshot=40, label=''):
     print('odometry noise model: ' + ', '.join(
         f'{k}={v:.4f}' for k, v in data.get('odom_noise', ODOM_NOISE).items()))
 
-    # Incremental: re-solve every `snapshot` poses, warm-started from the last solution.
+    # Re-solve along the path, and also exactly at each return sighting and at
+    # the end of the first circuit, so those events land on a sample.
+    circuit_n = circuit_end_index(gt)
+    returns = return_sightings(obs)
+    schedule = list(range(snapshot, N, snapshot)) + [N]
+    if circuit_n is not None and snapshot < circuit_n < N:
+        schedule.append(circuit_n)
+    schedule += [k for k in returns.values() if snapshot < k < N]
     snaps, est, prev = [], None, 0
-    for n in list(range(snapshot, N, snapshot)) + [N]:
+    for n in sorted(set(schedule)):
         init = odom[:n].copy()
         if est is not None:
             init[:prev] = est
@@ -363,56 +420,112 @@ def run(data, out, snapshot=40, label=''):
     first, _ = first_sighting(odom, obs)
     naive = odom_average(odom, obs)
 
+    lap1 = next((s[2] for s in snaps if circuit_n is not None and s[0] == circuit_n), None)
+    odom_lap1 = prefix_odom_error(odom, obs, circuit_n) if circuit_n else None
     res = dict(odom_noise=data.get('odom_noise', ODOM_NOISE),
                poses=N, observations=len(obs), iterations=len(hist) - 1,
                odom_rmse=rmse(odom, gt), slam_rmse=rmse(poses, gt),
+               odom_final_m=float(np.linalg.norm(odom[-1, :2] - gt[-1, :2])),
+               slam_final_m=float(np.linalg.norm(poses[-1, :2] - gt[-1, :2])),
+               first_circuit_pose=circuit_n,
+               return_sighting_pose=returns,
                cost0=hist[0][1], cost=hist[-1][1], landmarks={})
-    print(f'\n{"landmark":9s} {"obs":>5s} {"first-sight":>12s} {"odom-avg":>10s} {"graph-slam":>11s}  (error, m)')
+    print(f'\n{"landmark":9s} {"obs":>5s} {"first-sight":>12s} {"odom-avg":>10s} '
+          f'{"slam lap1":>10s} {"graph-slam":>11s}  (error, m)')
     rows = []
     for li, name in enumerate(NAMES):
         e = [float(np.linalg.norm(P[li] - GT_LM[li])) for P in (first, naive, lm)]
+        e1 = float(lap1[li]) if lap1 is not None and math.isfinite(float(lap1[li])) else None
+        eo1 = (float(odom_lap1[li]) if odom_lap1 is not None and math.isfinite(float(odom_lap1[li]))
+               else None)
         res['landmarks'][name] = dict(obs=int(counts[li]), est=lm[li].tolist(),
-                                      err_first=e[0], err_odom_avg=e[1], err_slam=e[2])
-        rows.append([name, counts[li], *GT_LM[li], *np.round(lm[li], 4), *np.round(e, 4)])
-        print(f'{name:9s} {counts[li]:5d} {e[0]:12.3f} {e[1]:10.3f} {e[2]:11.3f}')
+                                      err_first=e[0], err_odom_avg=e[1], err_slam=e[2],
+                                      err_odom_first_circuit=eo1, err_slam_first_circuit=e1)
+        rows.append([name, counts[li], *GT_LM[li], *np.round(lm[li], 4), *np.round(e, 4),
+                     '' if eo1 is None or not math.isfinite(eo1) else round(eo1, 4),
+                     '' if e1 is None or not math.isfinite(e1) else round(e1, 4)])
+        lap1_txt = f'{e1:10.3f}' if e1 is not None and math.isfinite(e1) else f'{"—":>10s}'
+        print(f'{name:9s} {counts[li]:5d} {e[0]:12.3f} {e[1]:10.3f} {lap1_txt} {e[2]:11.3f}')
     print(f'\ntrajectory RMSE: odometry {res["odom_rmse"]:.3f} m -> graph-slam {res["slam_rmse"]:.3f} m')
+    print(f'error at the last pose: odometry {res["odom_final_m"]:.3f} m -> '
+          f'graph-slam {res["slam_final_m"]:.3f} m')
+    if circuit_n is not None:
+        print(f'first circuit ends at pose {circuit_n}; return sightings at '
+              + ', '.join(f'{n}={k}' for n, k in returns.items()))
     print(f'final solve: {res["iterations"]} LM iterations, cost {res["cost0"]:.3g} -> {res["cost"]:.3g}')
     with open(out / 'landmark_results.csv', 'w', newline='') as f:
         w = csv.writer(f)
         w.writerow(['landmark', 'observations', 'gt_x', 'gt_y', 'est_x', 'est_y',
-                    'err_first_sighting_m', 'err_odom_average_m', 'err_graph_slam_m'])
+                    'err_first_sighting_m', 'err_odom_average_m', 'err_graph_slam_m',
+                    'err_odom_first_circuit_m', 'err_graph_slam_first_circuit_m'])
         w.writerows(rows)
     (out / 'summary.json').write_text(json.dumps(res, indent=2))
-    plot_all(out, data, poses, lm, naive, snaps, hist, snapshot, counts)
+    plot_all(out, data, poses, lm, naive, snaps, hist, counts, returns, circuit_n, lap1, odom_lap1)
     print(f'results written to {out}')
     return res
 
 
-def plot_all(out, data, poses, lm, naive, snaps, hist, snapshot, counts):
+def plot_all(out, data, poses, lm, naive, snaps, hist, counts, returns, circuit_n, lap1, odom_lap1):
     odom, gt, obs = data['odom'], data['gt'], data['obs']
     legend = dict(fontsize=8, loc='upper left', bbox_to_anchor=(1.01, 1))
 
-    fig, ax = plt.subplots(figsize=(7, 4.5))
+    fig, ax = plt.subplots(figsize=(8, 4.6))
     for li, name in enumerate(NAMES):
-        pts = [(s[1][li], s[2][li]) for s in snaps if s[1][li] > 0]
+        pts = [(s[0], s[2][li]) for s in snaps if s[1][li] > 0 and np.isfinite(s[2][li])]
         if pts:
             ax.plot(*zip(*pts), 'o-', ms=3, color=COLORS[name], label=name)
-    ax.set(xlabel='observations of this landmark so far', ylabel='landmark position error (m)',
-           yscale='log', title=f'Landmark error as the graph grows (re-solved every {snapshot} poses)')
-    ax.grid(True, which='both', alpha=0.3); ax.legend()
+    ax.set(xlabel='pose index along the trajectory', ylabel='landmark position error (m)',
+           title='Landmark error while the robot is still driving')
+    ax.grid(True, alpha=0.3); ax.legend(fontsize=8)
+    for name, idx in returns.items():
+        ax.axvline(idx, color=COLORS[name], ls=':', lw=1)
+        ax.text(idx, ax.get_ylim()[1], f' {name} returns', rotation=90, va='top', ha='right',
+                fontsize=7, color=COLORS[name])
     fig.tight_layout(); fig.savefig(out / '1_convergence_vs_observations.png', dpi=150, bbox_inches='tight'); plt.close(fig)
 
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.2))
     its = [h[0] for h in hist]
     for li, name in enumerate(NAMES):
         a1.plot(its, [h[2][li] for h in hist], 'o-', color=COLORS[name], label=name)
     a1.set(xlabel='LM iteration', ylabel='landmark error (m)', yscale='log',
-           title='Landmark error per iteration')
-    a1.grid(True, which='both', alpha=0.3); a1.legend()
+           title='Landmark error on the finished graph')
+    a1.grid(True, which='both', alpha=0.3); a1.legend(fontsize=8)
     a2.semilogy(its, [h[1] for h in hist], 'ko-')
-    a2.set(xlabel='LM iteration', ylabel='cost ½‖r‖²', title='Total weighted error')
+    a2.set(xlabel='LM iteration', ylabel='cost ½‖r‖²', title='Weighted cost of the same solve')
     a2.grid(True, which='both', alpha=0.3)
+    fig.suptitle('Batch solver convergence. Landmark error can rise while the cost falls.', fontsize=11)
     fig.tight_layout(); fig.savefig(out / '2_convergence_vs_iterations.png', dpi=150, bbox_inches='tight'); plt.close(fig)
+
+    dist = path_distance(gt)
+    fig, ax = plt.subplots(figsize=(8, 4.4))
+    ax.plot(dist, np.linalg.norm(odom[:, :2] - gt[:, :2], axis=1), color='tab:orange',
+            label='raw odometry')
+    ax.plot(dist, np.linalg.norm(poses[:, :2] - gt[:, :2], axis=1), color='tab:blue',
+            label='Graph-SLAM')
+    if circuit_n is not None:
+        ax.axvline(dist[circuit_n], color='0.35', ls='--', lw=1, label='second circuit starts')
+    ax.set(xlabel='distance along the ground-truth path (m)', ylabel='pose position error (m)',
+           title='Pose error grows with odometry and stays flat after Graph-SLAM')
+    ax.grid(True, alpha=0.3); ax.legend(fontsize=8)
+    fig.tight_layout(); fig.savefig(out / '5_pose_error_vs_distance.png', dpi=150, bbox_inches='tight'); plt.close(fig)
+
+    if lap1 is not None and odom_lap1 is not None:
+        full_odom = np.array([np.linalg.norm(naive[li] - GT_LM[li]) for li in range(len(NAMES))])
+        full_slam = np.array([np.linalg.norm(lm[li] - GT_LM[li]) for li in range(len(NAMES))])
+        fig, ax = plt.subplots(figsize=(8, 4.4))
+        x = np.arange(len(NAMES))
+        w = 0.18
+        for shift, series, color, lab in (
+                (-1.5 * w, odom_lap1, 'tab:orange', 'odometry, first circuit'),
+                (-0.5 * w, lap1, 'tab:cyan', 'Graph-SLAM, first circuit'),
+                (0.5 * w, full_odom, 'tab:red', 'odometry, full run'),
+                (1.5 * w, full_slam, 'tab:blue', 'Graph-SLAM, full run')):
+            ax.bar(x + shift, series, w, color=color, label=lab)
+        ax.set_xticks(x, NAMES)
+        ax.set(ylabel='landmark position error (m)',
+               title='Landmark error after the first circuit and after the full run')
+        ax.grid(True, axis='y', alpha=0.3); ax.legend(fontsize=8)
+        fig.tight_layout(); fig.savefig(out / '6_first_circuit_vs_full.png', dpi=150, bbox_inches='tight'); plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(10, 5.5))
     ax.plot(gt[:, 0], gt[:, 1], 'k-', lw=1.5, label='ground truth')

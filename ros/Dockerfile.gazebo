@@ -1,0 +1,16 @@
+# Gazebo Harmonic + TurtleBot3 on top of the ROS 2 Jazzy simulation image.
+# The lab machine has the course workspace, but not gz-sim or turtlebot3_gazebo.
+FROM osrf/ros:jazzy-simulation
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        ros-jazzy-turtlebot3-gazebo \
+        ros-jazzy-cv-bridge \
+        ros-jazzy-image-transport \
+        libqt5svg5 \
+        ffmpeg \
+        xdotool \
+        x11-utils \
+        python3-numpy \
+        python3-scipy \
+        python3-matplotlib \
+    && rm -rf /var/lib/apt/lists/*

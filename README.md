@@ -100,3 +100,10 @@ python experiments.py           # sweeps -> results/experiments/
   noise fit. The ground-truth stream sometimes pairs a stamp with the wrong pose
   (about 50 of 40,000 samples per run). `extract_bag.py` drops samples that imply
   more than 0.6 m/s, and the calibration rejects factors beyond 4σ.
+- **Convergence figures:** landmark error is plotted against pose index, with a
+  mark where each landmark is seen again after the robot has left it. Pose error
+  is plotted against distance along the ground-truth path
+  (`5_pose_error_vs_distance.png`). `6_first_circuit_vs_full.png` compares the
+  first circuit with the full run. The iteration plot is the batch solver on the
+  finished graph: its cost falls every iteration, and the landmark error can rise
+  first.
