@@ -1,0 +1,12 @@
+881 pose nodes, 880 odometry factors, 264 observations (red=86, green=49, yellow=79, magenta=50)
+odometry noise model: trans_frac=0.0073, rot_frac=0.0122, rot_per_m=0.0066, floor_xy=0.0020, floor_th=0.0020
+
+landmark    obs  first-sight   odom-avg  graph-slam  (error, m)
+red          86        0.051      1.479       0.058
+green        49        0.420      1.847       0.068
+yellow       79        1.528      2.900       0.099
+magenta      50        1.521      2.802       0.063
+
+trajectory RMSE: odometry 1.485 m -> graph-slam 0.070 m
+final solve: 8 LM iterations, cost 2.99e+06 -> 213
+results written to F:\F\School\Columbia\Fall26\Topics\Final Project\results\sim

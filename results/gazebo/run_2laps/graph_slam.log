@@ -1,0 +1,12 @@
+1029 pose nodes, 1028 odometry factors, 301 observations (red=102, green=46, yellow=109, magenta=44)
+odometry noise model: trans_frac=0.0058, rot_frac=0.0059, rot_per_m=0.0021, floor_xy=0.0020, floor_th=0.0020
+
+landmark    obs  first-sight   odom-avg  graph-slam  (error, m)
+red         102        0.135      0.636       0.014
+green        46        0.063      0.826       0.019
+yellow      109        0.982      1.635       0.036
+magenta      44        1.128      1.730       0.037
+
+trajectory RMSE: odometry 0.808 m -> graph-slam 0.025 m
+final solve: 7 LM iterations, cost 7.34e+05 -> 303
+results written to ../results/gazebo/run_2laps

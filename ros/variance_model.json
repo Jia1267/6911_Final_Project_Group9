@@ -1,0 +1,196 @@
+{
+  "method": "binned sample variance after mean-bias calibration, with floors",
+  "distance_edges_m": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "absolute_bearing_edges_rad": [
+    0,
+    0.15,
+    0.3,
+    0.5
+  ],
+  "distance_data_min_m": 1.0950082890245518,
+  "distance_data_max_m": 9.832746535922073,
+  "abs_bearing_data_max_rad": 0.455721651439405,
+  "records_total": 6486,
+  "records_raw": 6487,
+  "excluded_truth_spikes": [
+    {
+      "row_index": 5596,
+      "stamp_s": 832.988,
+      "truth_bearing_residual_rad": 0.05870641610660743
+    }
+  ],
+  "bins": [
+    {
+      "distance_min": 0,
+      "distance_max": 2,
+      "abs_bearing_min": 0,
+      "abs_bearing_max": 0.15,
+      "samples": 615,
+      "distance_mean_error_m": -0.09167433368312469,
+      "bearing_mean_error_rad": 0.0016720782817130975,
+      "distance_variance_m2": 0.0025000000000000005,
+      "bearing_variance_rad2": 4e-06
+    },
+    {
+      "distance_min": 0,
+      "distance_max": 2,
+      "abs_bearing_min": 0.15,
+      "abs_bearing_max": 0.3,
+      "samples": 133,
+      "distance_mean_error_m": -0.09598256123337617,
+      "bearing_mean_error_rad": 0.0015313148952690214,
+      "distance_variance_m2": 0.0025000000000000005,
+      "bearing_variance_rad2": 4e-06
+    },
+    {
+      "distance_min": 0,
+      "distance_max": 2,
+      "abs_bearing_min": 0.3,
+      "abs_bearing_max": 0.5,
+      "samples": 280,
+      "distance_mean_error_m": -0.10227937731430996,
+      "bearing_mean_error_rad": 0.0017007245152139037,
+      "distance_variance_m2": 0.0025000000000000005,
+      "bearing_variance_rad2": 5.480748642675386e-06
+    },
+    {
+      "distance_min": 2,
+      "distance_max": 4,
+      "abs_bearing_min": 0,
+      "abs_bearing_max": 0.15,
+      "samples": 832,
+      "distance_mean_error_m": -0.03817682180524891,
+      "bearing_mean_error_rad": 0.0017225470912438344,
+      "distance_variance_m2": 0.0025000000000000005,
+      "bearing_variance_rad2": 4e-06
+    },
+    {
+      "distance_min": 2,
+      "distance_max": 4,
+      "abs_bearing_min": 0.15,
+      "abs_bearing_max": 0.3,
+      "samples": 70,
+      "distance_mean_error_m": -0.05533490449056952,
+      "bearing_mean_error_rad": 0.0016151488740407342,
+      "distance_variance_m2": 0.0025000000000000005,
+      "bearing_variance_rad2": 4e-06
+    },
+    {
+      "distance_min": 2,
+      "distance_max": 4,
+      "abs_bearing_min": 0.3,
+      "abs_bearing_max": 0.5,
+      "samples": 135,
+      "distance_mean_error_m": -0.07651061034409941,
+      "bearing_mean_error_rad": 0.0016127459308171185,
+      "distance_variance_m2": 0.0025000000000000005,
+      "bearing_variance_rad2": 4e-06
+    },
+    {
+      "distance_min": 4,
+      "distance_max": 6,
+      "abs_bearing_min": 0,
+      "abs_bearing_max": 0.15,
+      "samples": 875,
+      "distance_mean_error_m": -0.0061109569774228266,
+      "bearing_mean_error_rad": 0.0016724939035743496,
+      "distance_variance_m2": 0.0025000000000000005,
+      "bearing_variance_rad2": 4e-06
+    },
+    {
+      "distance_min": 4,
+      "distance_max": 6,
+      "abs_bearing_min": 0.15,
+      "abs_bearing_max": 0.3,
+      "samples": 70,
+      "distance_mean_error_m": -0.01484783721215468,
+      "bearing_mean_error_rad": 0.00163490852169995,
+      "distance_variance_m2": 0.0025000000000000005,
+      "bearing_variance_rad2": 4e-06
+    },
+    {
+      "distance_min": 4,
+      "distance_max": 6,
+      "abs_bearing_min": 0.3,
+      "abs_bearing_max": 0.5,
+      "samples": 136,
+      "distance_mean_error_m": -0.03899551485287449,
+      "bearing_mean_error_rad": 0.00163022492329993,
+      "distance_variance_m2": 0.0034797330289943105,
+      "bearing_variance_rad2": 4e-06
+    },
+    {
+      "distance_min": 6,
+      "distance_max": 8,
+      "abs_bearing_min": 0,
+      "abs_bearing_max": 0.15,
+      "samples": 786,
+      "distance_mean_error_m": 0.03949671712256149,
+      "bearing_mean_error_rad": 0.0016789795805918935,
+      "distance_variance_m2": 0.005835031720301603,
+      "bearing_variance_rad2": 4e-06
+    },
+    {
+      "distance_min": 6,
+      "distance_max": 8,
+      "abs_bearing_min": 0.15,
+      "abs_bearing_max": 0.3,
+      "samples": 70,
+      "distance_mean_error_m": -0.017360140244504104,
+      "bearing_mean_error_rad": 0.0016686835140787828,
+      "distance_variance_m2": 0.009171169442201034,
+      "bearing_variance_rad2": 4e-06
+    },
+    {
+      "distance_min": 6,
+      "distance_max": 8,
+      "abs_bearing_min": 0.3,
+      "abs_bearing_max": 0.5,
+      "samples": 134,
+      "distance_mean_error_m": 0.002149485841246669,
+      "bearing_mean_error_rad": 0.0016742251925291822,
+      "distance_variance_m2": 0.0037973291073795236,
+      "bearing_variance_rad2": 4e-06
+    },
+    {
+      "distance_min": 8,
+      "distance_max": 10,
+      "abs_bearing_min": 0,
+      "abs_bearing_max": 0.15,
+      "samples": 2147,
+      "distance_mean_error_m": 0.07369982700206738,
+      "bearing_mean_error_rad": 0.0017177963179099496,
+      "distance_variance_m2": 0.006913820034203056,
+      "bearing_variance_rad2": 4e-06
+    },
+    {
+      "distance_min": 8,
+      "distance_max": 10,
+      "abs_bearing_min": 0.15,
+      "abs_bearing_max": 0.3,
+      "samples": 70,
+      "distance_mean_error_m": 0.1581890127863917,
+      "bearing_mean_error_rad": 0.0017095548883963804,
+      "distance_variance_m2": 0.024761878663064816,
+      "bearing_variance_rad2": 4e-06
+    },
+    {
+      "distance_min": 8,
+      "distance_max": 10,
+      "abs_bearing_min": 0.3,
+      "abs_bearing_max": 0.5,
+      "samples": 133,
+      "distance_mean_error_m": -0.03497591397378574,
+      "bearing_mean_error_rad": 0.0015585232606404984,
+      "distance_variance_m2": 0.018041009563802782,
+      "bearing_variance_rad2": 4e-06
+    }
+  ]
+}

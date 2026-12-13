@@ -1,0 +1,17 @@
+[WARN] [ros2bag]: Positional "topics" argument deprecated. Please use optional "--topics" argument instead.
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1797153618.236739162] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1797153618.236763301] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1797153618.604016720] [rosbag2_recorder]: Starting recording to '/mnt/f/F/School/Columbia/Fall26/Topics/Final Project/results/gazebo/run_2laps/bag'
+[INFO] [1797153618.691546893] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1797153618.724862954] [rosbag2_recorder]: Subscribed to topic '/odom'
+[INFO] [1797153618.726289239] [rosbag2_recorder]: Listening for topics...
+[INFO] [1797153618.727352715] [rosbag2_recorder]: Recording...
+[INFO] [1797153618.726335376] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1797153618.763689709] [rosbag2_recorder]: Subscribed to topic '/landmark_red/measurement'
+[INFO] [1797153618.767080120] [rosbag2_recorder]: Subscribed to topic '/landmark_green/measurement'
+[INFO] [1797153618.772160007] [rosbag2_recorder]: Subscribed to topic '/landmark_yellow/measurement'
+[INFO] [1797153618.775838149] [rosbag2_recorder]: Subscribed to topic '/landmark_magenta/measurement'
+[INFO] [1797153620.781186466] [rosbag2_recorder]: Subscribed to topic '/tb3/ground_truth/pose'
+[INFO] [1797153620.794684350] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[INFO] [1797153620.799016140] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1797153620.800535783] [rosbag2_recorder]: Topics discovery stopped.

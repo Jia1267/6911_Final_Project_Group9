@@ -1,0 +1,103 @@
+# Graph-SLAM for Convergent Localization of Four Landmarks
+
+A TurtleBot3 (waffle_pi) loops among the four corner landmarks of the course's
+`landmarks.world`. Wheel odometry plus camera range-bearing measurements
+(the Lab 5 pipeline) build a factor graph. A sparse Levenberg-Marquardt solver
+then jointly estimates the trajectory and the four landmark positions.
+
+## Folder layout
+
+| Path | What it is |
+|---|---|
+| `graph_slam.py` | Factor graph, optimizer, metrics and the four figures. Pure Python (numpy, scipy, matplotlib). Runs on simulated data, or on `run.npz` extracted from a Gazebo bag. |
+| `experiments.py` | Simulation sweeps (odometry noise, number of loops) for the report. |
+| `ros/landmark_observer.py` | ROS 2 node. Turns `/vision_<color>/corners` into `/landmark_<color>/measurement` for red, green, yellow and magenta, using the Lab 5 geometry. |
+| `ros/loop_driver.py` | ROS 2 node. Drives the rectangle loop and spins a full turn at each corner. Steers on the Gazebo ground-truth pose (simulation only). |
+| `ros/extract_bag.py` | Bag → `run.npz`: pose nodes, odometry, bias-corrected observations in the base frame, and ground truth for evaluation. |
+| `ros/run_gazebo_experiment.sh` | Runs everything end to end: Gazebo, observer, bag, driver, extraction, Graph-SLAM. |
+| `ros/vision_geometry.py`, `ros/variance_model.json` | Copied from Lab 5: silhouette → distance/bearing, and the fitted measurement bias and variance. |
+| `results/sim/` | Simulation run (figures, `landmark_results.csv`, `summary.json`). |
+| `results/experiments/` | Sweep table and plots. |
+| `results/gazebo/run_2laps/` | Gazebo run 1, used in the report: bag, logs, `run.npz`, figures, results. |
+| `results/gazebo/run_verify/`, `run_final_check/` | Two repeat runs (repeatability table). `run_final_check` was produced by the one-command script with no manual steps. |
+| `report/` | `Final_Report.docx`; `build_report.py` regenerates it from the results. |
+
+## Running in the lab environment (WSL Ubuntu 24.04, ROS 2 Jazzy, `~/ros2_ws` with `prob_rob_labs`)
+
+Nothing needs building. The scripts run with `python3`, like Lab 5. They use
+`prob_rob_msgs`, the `prob_rob_labs` world and vision launch, and `rosbag2_py`,
+all of which are already in the lab workspace.
+
+### One command, end to end
+
+```bash
+cd "/mnt/f/F/School/Columbia/Fall26/Topics/Final Project/ros"
+bash run_gazebo_experiment.sh 2            # 2 laps ≈ 20 min; output in results/gazebo/run_<time>
+```
+
+If the workspace is not at `~/ros2_ws`, set `ROS2_WS=/path/to/ws` first.
+A Gazebo window opens. The script stops everything it started when it finishes.
+
+### Step by step (four terminals)
+
+Run this setup in every terminal:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source ~/ros2_ws/install/setup.bash
+export TURTLEBOT3_MODEL=waffle_pi
+cd "/mnt/f/F/School/Columbia/Fall26/Topics/Final Project/ros"
+```
+
+Then start each part in its own terminal:
+
+```bash
+# 1  world + robot + colour vision (same launch as Lab 5/6)
+ros2 launch prob_rob_labs turtlebot3_among_landmarks_launch.py
+# 2  landmark measurements
+python3 landmark_observer.py --ros-args -p use_sim_time:=true
+# 3  record
+ros2 bag record -o ../results/gazebo/my_run/bag /odom /tb3/ground_truth/pose /tf_static \
+  /landmark_red/measurement /landmark_green/measurement /landmark_yellow/measurement /landmark_magenta/measurement
+# 4  drive (exits when done), then stop the bag with Ctrl-C
+python3 loop_driver.py --ros-args -p laps:=2 -p use_sim_time:=true
+```
+
+After driving, extract the data and solve:
+
+```bash
+python3 extract_bag.py ../results/gazebo/my_run/bag --out ../results/gazebo/my_run/run.npz
+python3 ../graph_slam.py --data ../results/gazebo/my_run/run.npz
+```
+
+### Without ROS (Windows or WSL)
+
+```bash
+python graph_slam.py            # simulated 3-loop run -> results/sim/
+python graph_slam.py --data results/gazebo/run_2laps/run.npz
+python experiments.py           # sweeps -> results/experiments/
+```
+
+## Method in brief
+
+- **Nodes:** one SE(2) pose every 0.25 m or 10° of odometry, plus one at the
+  image time of each kept landmark sighting (at most one per landmark every
+  0.5 s). The four landmarks are 2D point nodes.
+- **Prior:** the first pose is fixed at the known spawn pose. This removes the
+  gauge freedom.
+- **Odometry factors:** the relative pose between consecutive nodes. The noise
+  grows with distance and rotation: σ_xy = a·d and σ_θ = b·|Δθ| + c·d. a, b and c
+  are fitted against ground truth. In simulation the fit uses a separate run;
+  in Gazebo it uses the run itself, like the Lab 4 odometry characterization.
+- **Observation factors:** range and bearing from the robot base. Each camera
+  measurement is first bias-corrected with the Lab 5 model, and that model's
+  variance is used. Measurements outside its calibrated range
+  (1.1–9.8 m, |bearing| ≤ 0.46 rad) are dropped. The measurement is then
+  moved from the camera optical frame to `base_footprint` using `/tf_static`.
+- **Data association:** given by color, so it is known.
+- **Solver:** sparse Levenberg-Marquardt with an analytic Jacobian and wrapped
+  angle residuals.
+- **Evaluation:** ground truth is used only for evaluation and for the odometry
+  noise fit. The ground-truth stream sometimes pairs a stamp with the wrong pose
+  (about 50 of 40,000 samples per run). `extract_bag.py` drops samples that imply
+  more than 0.6 m/s, and the calibration rejects factors beyond 4σ.

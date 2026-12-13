@@ -1,0 +1,26 @@
+[INFO] [1797153620.855224917] [slam_loop_driver]: 2 laps, 24 steps; waiting for ground truth pose
+[INFO] [1797153624.487208955] [slam_loop_driver]: step 1/24 face done at (-1.49, -0.00), 4 s
+[INFO] [1797153707.185267775] [slam_loop_driver]: step 2/24 drive done at (4.91, -2.46), 83 s
+[INFO] [1797153758.182443003] [slam_loop_driver]: step 3/24 spin done at (4.91, -2.47), 129 s
+[INFO] [1797153776.819467564] [slam_loop_driver]: step 4/24 face done at (4.90, -2.48), 145 s
+[INFO] [1797153829.497934008] [slam_loop_driver]: step 5/24 drive done at (5.00, 2.40), 195 s
+[INFO] [1797153879.465871727] [slam_loop_driver]: step 6/24 spin done at (5.01, 2.40), 240 s
+[INFO] [1797153890.838232822] [slam_loop_driver]: step 7/24 face done at (5.02, 2.39), 251 s
+[INFO] [1797154031.568693267] [slam_loop_driver]: step 8/24 drive done at (-7.90, 2.50), 381 s
+[INFO] [1797154088.209258522] [slam_loop_driver]: step 9/24 spin done at (-7.89, 2.50), 432 s
+[INFO] [1797154104.239618137] [slam_loop_driver]: step 10/24 face done at (-7.88, 2.51), 445 s
+[INFO] [1797154162.138886269] [slam_loop_driver]: step 11/24 drive done at (-8.00, -2.40), 500 s
+[INFO] [1797154219.323283682] [slam_loop_driver]: step 12/24 spin done at (-8.00, -2.40), 552 s
+[INFO] [1797154236.651180644] [slam_loop_driver]: step 13/24 face done at (-8.01, -2.39), 567 s
+[INFO] [1797154383.908181191] [slam_loop_driver]: step 14/24 drive done at (4.90, -2.50), 703 s
+[INFO] [1797154439.103108743] [slam_loop_driver]: step 15/24 spin done at (4.90, -2.50), 753 s
+[INFO] [1797154451.000599295] [slam_loop_driver]: step 16/24 face done at (4.89, -2.51), 765 s
+[INFO] [1797154503.569064978] [slam_loop_driver]: step 17/24 drive done at (5.00, 2.40), 812 s
+[INFO] [1797154551.071656871] [slam_loop_driver]: step 18/24 spin done at (5.00, 2.40), 857 s
+[INFO] [1797154566.401118831] [slam_loop_driver]: step 19/24 face done at (5.01, 2.39), 869 s
+[INFO] [1797154707.965505800] [slam_loop_driver]: step 20/24 drive done at (-7.90, 2.50), 1000 s
+[INFO] [1797154761.708003736] [slam_loop_driver]: step 21/24 spin done at (-7.91, 2.50), 1048 s
+[INFO] [1797154774.867497041] [slam_loop_driver]: step 22/24 face done at (-7.90, 2.51), 1061 s
+[INFO] [1797154832.863301349] [slam_loop_driver]: step 23/24 drive done at (-8.00, -2.40), 1114 s
+[INFO] [1797154883.246345180] [slam_loop_driver]: step 24/24 spin done at (-8.00, -2.40), 1162 s
+[INFO] [1797154883.266805677] [slam_loop_driver]: all laps finished

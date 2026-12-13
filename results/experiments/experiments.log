@@ -1,0 +1,9 @@
+noise: loops=3 noise x0.5: landmark err 0.045¡À0.006 m (odom-only 1.34), traj RMSE 0.038 m (odom 0.90)
+noise: loops=3 noise x1: landmark err 0.074¡À0.009 m (odom-only 2.58), traj RMSE 0.069 m (odom 1.72)
+noise: loops=3 noise x2: landmark err 0.091¡À0.031 m (odom-only 5.12), traj RMSE 0.084 m (odom 3.41)
+noise: loops=3 noise x4: landmark err 0.200¡À0.116 m (odom-only 9.57), traj RMSE 0.155 m (odom 6.35)
+loops: loops=1 noise x1: landmark err 0.154¡À0.121 m (odom-only 0.82), traj RMSE 0.135 m (odom 0.68)
+loops: loops=2 noise x1: landmark err 0.068¡À0.009 m (odom-only 1.76), traj RMSE 0.065 m (odom 1.24)
+loops: loops=3 noise x1: landmark err 0.074¡À0.009 m (odom-only 2.58), traj RMSE 0.069 m (odom 1.72)
+loops: loops=4 noise x1: landmark err 0.063¡À0.011 m (odom-only 3.40), traj RMSE 0.060 m (odom 2.23)
+written to F:\F\School\Columbia\Fall26\Topics\Final Project\results\experiments
