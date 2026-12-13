@@ -9,17 +9,17 @@ then jointly estimates the trajectory and the four landmark positions.
 
 | Path | What it is |
 |---|---|
-| `graph_slam.py` | Factor graph, optimizer, metrics and the four figures. Pure Python (numpy, scipy, matplotlib). Runs on simulated data, or on `run.npz` extracted from a Gazebo bag. |
+| `graph_slam.py` | Factor graph, optimizer, metrics and the six figures. Pure Python (numpy, scipy, matplotlib). Runs on simulated data, or on `run.npz` extracted from a Gazebo bag. |
 | `experiments.py` | Simulation sweeps (odometry noise, number of loops) for the report. |
 | `ros/landmark_observer.py` | ROS 2 node. Turns `/vision_<color>/corners` into `/landmark_<color>/measurement` for red, green, yellow and magenta, using the Lab 5 geometry. |
 | `ros/loop_driver.py` | ROS 2 node. Drives the rectangle loop and spins a full turn at each corner. Steers on the Gazebo ground-truth pose (simulation only). |
 | `ros/extract_bag.py` | Bag → `run.npz`: pose nodes, odometry, bias-corrected observations in the base frame, and ground truth for evaluation. |
-| `ros/run_gazebo_experiment.sh` | Runs everything end to end: Gazebo, observer, bag, driver, extraction, Graph-SLAM. |
+| `ros/run_gazebo_experiment.sh` | Runs everything end to end: Gazebo, observer, bag, driver, extraction, Graph-SLAM. `RECORD_VIDEO=1` also records the Gazebo window to `gazebo.mp4`. |
+| `ros/run_gazebo_recorded.sh`, `ros/Dockerfile.gazebo` | The same experiment in a Docker image, for a machine without Gazebo, with screen recording on. |
 | `ros/vision_geometry.py`, `ros/variance_model.json` | Copied from Lab 5: silhouette → distance/bearing, and the fitted measurement bias and variance. |
 | `results/sim/` | Simulation run (figures, `landmark_results.csv`, `summary.json`). |
 | `results/experiments/` | Sweep table and plots. |
-| `results/gazebo/run_2laps/` | Gazebo run 1, used in the report: bag, logs, `run.npz`, figures, results. |
-| `results/gazebo/run_verify/`, `run_final_check/` | Two repeat runs (repeatability table). `run_final_check` was produced by the one-command script with no manual steps. |
+| `results/gazebo/run_20261213_172156/` | Gazebo run, 3 laps: logs, `run.npz`, figures, results and the screen recording `gazebo.mp4`. The raw bag is not in the repository. |
 
 ## Running in the lab environment (WSL Ubuntu 24.04, ROS 2 Jazzy, `~/ros2_ws` with `prob_rob_labs`)
 
@@ -36,6 +36,14 @@ bash run_gazebo_experiment.sh 2            # 2 laps ≈ 20 min; output in result
 
 If the workspace is not at `~/ros2_ws`, set `ROS2_WS=/path/to/ws` first.
 A Gazebo window opens. The script stops everything it started when it finishes.
+
+### In Docker, with a screen recording
+
+On a Linux desktop without Gazebo installed:
+
+```bash
+ROS2_WS=/path/to/ros2_ws bash ros/run_gazebo_recorded.sh 3   # ROS2_WS defaults to ~/ros2_ws
+```
 
 ### Step by step (four terminals)
 
@@ -73,7 +81,7 @@ python3 ../graph_slam.py --data ../results/gazebo/my_run/run.npz
 
 ```bash
 python graph_slam.py            # simulated 3-loop run -> results/sim/
-python graph_slam.py --data results/gazebo/run_2laps/run.npz
+python graph_slam.py --data results/gazebo/run_20261213_172156/run.npz --out results/gazebo/run_20261213_172156
 python experiments.py           # sweeps -> results/experiments/
 ```
 

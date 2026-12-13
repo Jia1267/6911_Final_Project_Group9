@@ -398,7 +398,8 @@ def run(data, out, snapshot=40, label=''):
     schedule = list(range(snapshot, N, snapshot)) + [N]
     if circuit_n is not None and snapshot < circuit_n < N:
         schedule.append(circuit_n)
-    schedule += [k for k in returns.values() if snapshot < k < N]
+    # solve(n) uses observations at poses < n, so n = k + 1 includes the return sighting.
+    schedule += [k + 1 for k in returns.values() if snapshot < k + 1 <= N]
     snaps, est, prev = [], None, 0
     for n in sorted(set(schedule)):
         init = odom[:n].copy()

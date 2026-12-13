@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+
+# Report: kept locally, not on GitHub
+report/
+
+# Raw rosbags (tens of MB each); run.npz, logs and figures are kept
+*.mcap
+*.db3

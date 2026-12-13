@@ -11,4 +11,4 @@ trajectory RMSE: odometry 1.196 m -> graph-slam 0.013 m
 error at the last pose: odometry 2.370 m -> graph-slam 0.030 m
 first circuit ends at pose 622; return sightings at red=1092, green=1165, yellow=1358, magenta=1438
 final solve: 8 LM iterations, cost 3.65e+06 -> 517
-results written to /home/joeylau22/Downloads/6911_Final_Project-main/results/gazebo/run_20261213_172156
+results written to results\gazebo\run_20261213_172156

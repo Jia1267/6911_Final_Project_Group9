@@ -15,8 +15,8 @@ OUT=${2:-"$HERE/../results/gazebo/run_$(date +%Y%m%d_%H%M%S)"}
 mkdir -p "$OUT"
 OUT="$(cd "$OUT" && pwd)"
 
-# source /opt/ros/jazzy/setup.bash
-# source /ros2_ws/install/setup.bash
+source /opt/ros/jazzy/setup.bash
+source "${ROS2_WS:-$HOME/ros2_ws}/install/setup.bash"
 export TURTLEBOT3_MODEL=waffle_pi
 
 PIDS=()
