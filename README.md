@@ -12,14 +12,17 @@ then jointly estimates the trajectory and the four landmark positions.
 | `graph_slam.py` | Factor graph, optimizer, metrics and the six figures. Pure Python (numpy, scipy, matplotlib). Runs on simulated data, or on `run.npz` extracted from a Gazebo bag. |
 | `experiments.py` | Simulation sweeps (odometry noise, number of loops) for the report. |
 | `ros/landmark_observer.py` | ROS 2 node. Turns `/vision_<color>/corners` into `/landmark_<color>/measurement` for red, green, yellow and magenta, using the Lab 5 geometry. |
+| `ros/live_plot.py` | ROS 2 node. Live window while driving: raw odometry, ground truth, range-bearing rays and odometry drift. It shows the raw data; the Graph-SLAM solve runs after the drive. |
 | `ros/loop_driver.py` | ROS 2 node. Drives the rectangle loop and spins a full turn at each corner. Steers on the Gazebo ground-truth pose (simulation only). |
 | `ros/extract_bag.py` | Bag → `run.npz`: pose nodes, odometry, bias-corrected observations in the base frame, and ground truth for evaluation. |
-| `ros/run_gazebo_experiment.sh` | Runs everything end to end: Gazebo, observer, bag, driver, extraction, Graph-SLAM. `RECORD_VIDEO=1` also records the Gazebo window to `gazebo.mp4`. |
+| `ros/run_gazebo_experiment.sh` | Runs everything end to end: Gazebo, observer, bag, driver, extraction, Graph-SLAM. Also opens the live plot. `RECORD_VIDEO=1` records the live plot window to `live_plot.mp4`. |
 | `ros/run_gazebo_recorded.sh`, `ros/Dockerfile.gazebo` | The same experiment in a Docker image, for a machine without Gazebo, with screen recording on. |
 | `ros/vision_geometry.py`, `ros/variance_model.json` | Copied from Lab 5: silhouette → distance/bearing, and the fitted measurement bias and variance. |
 | `results/sim/` | Simulation run (figures, `landmark_results.csv`, `summary.json`). |
 | `results/experiments/` | Sweep table and plots. |
-| `results/gazebo/run_20261213_172156/` | Gazebo run, 3 laps: logs, `run.npz`, figures, results and the screen recording `gazebo.mp4`. The raw bag is not in the repository. |
+| `results/gazebo/run_20261213_172156/` | Main Gazebo run, 3 laps: logs, `run.npz`, figures, results and a screen recording `gazebo.mp4`. |
+| `results/gazebo/run_20261213_175952/` | Repeat Gazebo run, 2 laps, with the live plot and the screen recording `gazebo_recording.webm`. |
+| | Raw bags (`*.mcap`) are not in the repository; `run.npz` holds everything the solver needs. |
 
 ## Running in the lab environment (WSL Ubuntu 24.04, ROS 2 Jazzy, `~/ros2_ws` with `prob_rob_labs`)
 
