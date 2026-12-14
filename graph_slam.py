@@ -498,7 +498,7 @@ def plot_all(out, data, poses, lm, naive, snaps, hist, counts, returns, circuit_
     a2.semilogy(its, [h[1] for h in hist], 'ko-')
     a2.set(xlabel='LM iteration', ylabel='cost ½‖r‖²', title='Weighted cost of the same solve')
     a2.grid(True, which='both', alpha=0.3)
-    fig.suptitle('Batch solver convergence. Landmark error can rise while the cost falls.', fontsize=11)
+    fig.suptitle('Batch solver on the finished graph', fontsize=11)
     fig.tight_layout(); fig.savefig(out / '2_convergence_vs_iterations.png', dpi=150, bbox_inches='tight'); plt.close(fig)
 
     dist = path_distance(gt)
@@ -510,7 +510,7 @@ def plot_all(out, data, poses, lm, naive, snaps, hist, counts, returns, circuit_
     if circuit_n is not None:
         ax.axvline(dist[circuit_n], color='0.35', ls='--', lw=1, label='second circuit starts')
     ax.set(xlabel='distance along the ground-truth path (m)', ylabel='pose position error (m)',
-           title='Pose error grows with odometry and stays flat after Graph-SLAM')
+           title='Pose position error against distance travelled')
     ax.grid(True, alpha=0.3); ax.legend(fontsize=8)
     fig.tight_layout(); fig.savefig(out / '5_pose_error_vs_distance.png', dpi=150, bbox_inches='tight'); plt.close(fig)
 

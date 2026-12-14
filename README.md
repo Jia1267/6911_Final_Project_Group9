@@ -26,28 +26,6 @@ then jointly estimates the trajectory and the four landmark positions.
 | `results/gazebo/run_20261213_175952/`, `run_2laps/`, `run_verify/`, `run_final_check/`, `run_grading_check/` | Five 2-lap repeat runs (driver on ground truth); `run_20261213_175952` has the screen recording `gazebo_recording.webm`. |
 | | Raw bags (`*.mcap`) are not in the repository; `run.npz` holds everything the solver needs. |
 
-## Results (7 Gazebo runs)
-
-Full table: [`results/gazebo/runs_summary.md`](results/gazebo/runs_summary.md); figure:
-`results/gazebo/repeatability.png` (regenerate with `python summarize_runs.py`).
-
-| | red | green | yellow | magenta | trajectory RMSE |
-|---|---|---|---|---|---|
-| odometry only (all runs) | 0.6–1.3 m | 0.8–1.7 m | 1.6–2.3 m | 1.7–2.5 m | 0.81–1.25 m |
-| Graph-SLAM, 2 laps (5 runs, mean ± std) | 2.2 ± 0.6 cm | 2.9 ± 1.2 cm | 9.7 ± 4.5 cm | 9.1 ± 4.0 cm | 4.8 ± 1.8 cm |
-| Graph-SLAM, 3 laps, driver on ground truth | 1.5 cm | 0.1 cm | 1.9 cm | 1.5 cm | 1.3 cm |
-| Graph-SLAM, 3 laps, driver on odometry (batch / online) | 2.5 / 2.4 cm | 3.8 / 3.4 cm | 8.5 / 4.8 cm | 6.0 / 2.5 cm | 4.9 cm |
-
-- The right pair (red, green) is seen early, before odometry has drifted, and is
-  stable at 1–4 cm. The left pair is about 11 m from the start, is first seen
-  after half a lap, and is tied to the rest of the map only through the long
-  straight legs, so it varies most between runs (1.5–16 cm).
-- A third lap lowers the left pair's error in both 3-lap runs. Each revisit adds
-  constraints; the error is not guaranteed to fall monotonically, and in the
-  iteration plots it can rise for one or two LM steps while the cost falls.
-- With the driver on odometry the true path rotates away from the planned
-  rectangle by up to 2.4 m; Graph-SLAM still follows it to within 5 cm RMSE.
-
 ## Running in the lab environment (WSL Ubuntu 24.04, ROS 2 Jazzy, `~/ros2_ws` with `prob_rob_labs`)
 
 Nothing needs building. The scripts run with `python3`, like Lab 5. They use
@@ -147,5 +125,4 @@ python summarize_runs.py        # repeatability table over results/gazebo/*
   is plotted against distance along the ground-truth path
   (`5_pose_error_vs_distance.png`). `6_first_circuit_vs_full.png` compares the
   first circuit with the full run. The iteration plot is the batch solver on the
-  finished graph: its cost falls every iteration, and the landmark error can rise
-  first.
+  finished graph.
