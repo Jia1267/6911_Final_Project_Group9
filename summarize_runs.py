@@ -86,7 +86,8 @@ def main():
     groups = {}
     for r in runs:
         groups.setdefault((r['laps'], r['steer']), []).append(r)
-    groups[('all', 'all')] = runs
+    if len(groups) > 1:
+        groups[('all', 'all')] = runs
     for (laps, steer), rs in groups.items():
         e = np.array([[r['slam'][n] for n in NAMES] for r in rs])
         o = np.array([[r['odom'][n] for n in NAMES] for r in rs])

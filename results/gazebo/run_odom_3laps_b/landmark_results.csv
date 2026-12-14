@@ -1,0 +1,5 @@
+landmark,observations,gt_x,gt_y,est_x,est_y,err_first_sighting_m,err_odom_average_m,err_graph_slam_m,err_odom_first_circuit_m,err_graph_slam_first_circuit_m
+red,166,8.5,-5.0,8.4768,-5.0071,0.0601,1.3193,0.0242,0.573,0.0246
+green,132,8.5,5.0,8.5056,4.978,0.0825,1.7006,0.0227,0.2196,0.0424
+yellow,202,-11.5,5.0,-11.4817,5.0584,1.0006,2.2576,0.0612,1.0136,0.1012
+magenta,142,-11.5,-5.0,-11.5282,-4.9478,1.1844,2.4592,0.0594,1.1779,0.0863

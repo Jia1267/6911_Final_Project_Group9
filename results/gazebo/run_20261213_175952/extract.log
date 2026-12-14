@@ -1,6 +1,0 @@
-dropped 44 inconsistent ground-truth samples (speed > 0.6 m/s)
-read 27241 odom, 35279 ground-truth, red=1265, green=1229, yellow=2286, magenta=1135 measurements
-camera in base_footprint: x=0.076 y=0.000 yaw=0.001
-1047 pose nodes, 308 observations kept (137 outside the Lab 5 model range)
-measurement error vs ground truth after bias correction: range +0.001 ± 0.151 m, bearing -0.0001 ± 0.0006 rad
-wrote /home/joeylau22/Downloads/6911_Final_Project/results/gazebo/run_20261213_175952/run.npz

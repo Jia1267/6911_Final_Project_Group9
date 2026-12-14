@@ -38,6 +38,13 @@ WAYPOINTS = [(5.0, -2.5), (5.0, 2.5), (-8.0, 2.5), (-8.0, -2.5)]
 
 # Odometry factor noise model: std grows with distance and rotation travelled.
 ODOM_NOISE = dict(trans_frac=0.05, rot_frac=0.05, rot_per_m=0.05, floor_xy=0.005, floor_th=0.005)
+# Gazebo odometry, calibrated once on the six calibration runs (driven on ground
+# truth): python3 graph_slam.py --calibrate results/calibration/*/run.npz
+# (mean fit a=0.00579, b=0.00595, c=0.00221, rounded to two significant digits).
+# Held fixed for every Gazebo solve, online and offline; the evaluation runs are
+# not part of the calibration.
+GAZEBO_ODOM_NOISE = dict(trans_frac=0.0058, rot_frac=0.0060, rot_per_m=0.0022,
+                         floor_xy=0.002, floor_th=0.002)
 
 
 def wrap(a):
@@ -193,10 +200,10 @@ def simulate(loops=3, model=None, rng=None, odom_scale=1.0, dt=0.1, v=0.3, w=0.6
 
 
 def load_data(path):
-    """Load run.npz. The odometry noise model is fitted on this run's ground truth."""
+    """Load run.npz. Ground truth is kept for evaluation only."""
     z = np.load(path)
     data = dict(odom=z['odom'], gt=z['gt'], obs=z['obs'], start=z['start'])
-    data['odom_noise'] = calibrate_odom(data['odom'], data['gt'])
+    data['odom_noise'] = dict(GAZEBO_ODOM_NOISE)
     return data
 
 
@@ -576,7 +583,17 @@ def main():
     ap.add_argument('--seed', type=int, default=1, help='simulation only')
     ap.add_argument('--snapshot', type=int, default=40, help='poses between incremental solves')
     ap.add_argument('--out', help='output folder (default results/sim or next to --data)')
+    ap.add_argument('--calibrate', nargs='+', metavar='RUN_NPZ',
+                    help='fit the odometry noise model on these runs and print the mean')
     args = ap.parse_args()
+    if args.calibrate:
+        fits = []
+        for path in args.calibrate:
+            z = np.load(path)
+            fits.append(calibrate_odom(z['odom'], z['gt']))
+            print(path + ': ' + ', '.join(f'{k}={v:.4f}' for k, v in fits[-1].items()))
+        print('mean: ' + ', '.join(f'{k}={np.mean([f[k] for f in fits]):.4f}' for k in fits[0]))
+        return
     if args.data:
         data = load_data(args.data)
         out = args.out or Path(args.data).parent

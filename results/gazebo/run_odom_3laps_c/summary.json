@@ -1,0 +1,75 @@
+{
+  "odom_noise": {
+    "trans_frac": 0.0058,
+    "rot_frac": 0.006,
+    "rot_per_m": 0.0022,
+    "floor_xy": 0.002,
+    "floor_th": 0.002
+  },
+  "poses": 1707,
+  "observations": 640,
+  "iterations": 9,
+  "odom_rmse": 1.2602431642733147,
+  "slam_rmse": 0.04223417073000186,
+  "odom_final_m": 2.4303036775934364,
+  "slam_final_m": 0.05765585024069232,
+  "first_circuit_pose": 641,
+  "return_sighting_pose": {
+    "red": 1165,
+    "green": 1242,
+    "yellow": 1461,
+    "magenta": 1606
+  },
+  "cost0": 6217702.728685113,
+  "cost": 608.5434592989327,
+  "landmarks": {
+    "red": {
+      "obs": 169,
+      "est": [
+        8.49703285723813,
+        -5.005428947767869
+      ],
+      "err_first": 0.03709899308420625,
+      "err_odom_avg": 1.356941780405169,
+      "err_slam": 0.006186874011612371,
+      "err_odom_first_circuit": 0.588484052701433,
+      "err_slam_first_circuit": 0.006189124421966796
+    },
+    "green": {
+      "obs": 132,
+      "est": [
+        8.548456971053552,
+        4.979528693636415
+      ],
+      "err_first": 0.0704517487539405,
+      "err_odom_avg": 1.7630343380254014,
+      "err_slam": 0.05260373017112505,
+      "err_odom_first_circuit": 0.21604676866295716,
+      "err_slam_first_circuit": 0.0536907905026021
+    },
+    "yellow": {
+      "obs": 199,
+      "est": [
+        -11.457939071891971,
+        5.042661492344414
+      ],
+      "err_first": 0.9822369696092041,
+      "err_odom_avg": 2.2821682798478977,
+      "err_slam": 0.05990930313700255,
+      "err_odom_first_circuit": 1.0206489050548566,
+      "err_slam_first_circuit": 0.06907485705977505
+    },
+    "magenta": {
+      "obs": 140,
+      "est": [
+        -11.475930893315674,
+        -4.9729698487893526
+      ],
+      "err_first": 1.203225813347041,
+      "err_odom_avg": 2.481424987581154,
+      "err_slam": 0.03619324482623711,
+      "err_odom_first_circuit": 1.1712938813494402,
+      "err_slam_first_circuit": 0.04351348469248722
+    }
+  }
+}

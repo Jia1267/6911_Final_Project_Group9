@@ -1,0 +1,4 @@
+[INFO] [1797220551.192644463] [slam_live_plot]: live Graph-SLAM window is open
+[INFO] [1797220551.256559848] [slam_live_plot]: camera in base_footprint: x=0.076 y=0.000 yaw=0.001
+online Graph-SLAM after 562 solves: landmark error (cm) red=3.1, green=5.4, yellow=9.0, magenta=6.5; current pose error 0.074 m
+saved /mnt/f/F/School/Columbia/Fall26/Topics/Final Project/results/gazebo/run_odom_3laps_c/live_final.png

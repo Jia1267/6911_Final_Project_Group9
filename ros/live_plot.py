@@ -28,7 +28,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from graph_slam import (COLORS, GT_LM, NAMES, START, FactorGraph,  # noqa: E402
+from graph_slam import (COLORS, GAZEBO_ODOM_NOISE, GT_LM, NAMES, START, FactorGraph,  # noqa: E402
                         MeasurementModel, between, compose, first_sighting)
 from extract_bag import camera_in_base  # noqa: E402
 
@@ -45,10 +45,7 @@ from rclpy.node import Node  # noqa: E402
 from rclpy.qos import DurabilityPolicy, QoSProfile  # noqa: E402
 from tf2_msgs.msg import TFMessage  # noqa: E402
 
-# Fitted on the earlier Gazebo runs (summary.json "odom_noise"); fixed here so the
-# online solver never looks at ground truth.
-ODOM_NOISE = dict(trans_frac=0.0058, rot_frac=0.0060, rot_per_m=0.0022,
-                  floor_xy=0.002, floor_th=0.002)
+ODOM_NOISE = GAZEBO_ODOM_NOISE   # fixed calibration shared with the offline solve
 KF_DIST, KF_ANGLE, MIN_OBS_GAP = 0.25, math.radians(10), 0.5
 
 

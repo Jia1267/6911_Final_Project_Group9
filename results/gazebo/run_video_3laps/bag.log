@@ -1,2 +1,0 @@
-[WARN] [ros2bag]: Positional "topics" argument deprecated. Please use optional "--topics" argument instead.
-[ERROR] [ros2bag]: Output folder '/mnt/f/F/School/Columbia/Fall26/Topics/Final Project/results/gazebo/run_video_3laps/bag' already exists.
