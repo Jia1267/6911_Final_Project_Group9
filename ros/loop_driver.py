@@ -2,9 +2,10 @@
 """Gazebo-only driver: loop a rectangle among the four landmarks.
 
 At every corner the robot spins a full turn, because the camera only sees
-landmarks within about ±0.45 rad of its axis. Steering uses the Gazebo ground
-truth pose (simulation only, like the Lab 5 scan driver); the SLAM side never
-sees that pose except for evaluation.
+landmarks within about ±0.45 rad of its axis. Steering uses wheel odometry
+only, anchored at the known spawn pose, so nothing in the run uses ground
+truth except the evaluation. Odometry drifts, so the real path drifts away
+from the planned rectangle; that drift is what Graph-SLAM has to correct.
 
 Parameters: laps (int, default 2), speed (m/s, 0.2), turn_rate (rad/s, 0.3).
 Exits by itself when the last lap is done.
@@ -14,10 +15,12 @@ import math
 import time
 
 import rclpy
-from geometry_msgs.msg import PoseStamped, TwistStamped
+from geometry_msgs.msg import TwistStamped
+from nav_msgs.msg import Odometry
 from rclpy.node import Node
 
 WAYPOINTS = [(5.0, -2.5), (5.0, 2.5), (-8.0, 2.5), (-8.0, -2.5)]
+START = (-1.5, 0.0, 0.0)     # spawn pose in the launch file; /odom starts at (0, 0, 0)
 
 
 def wrap(a):
@@ -39,7 +42,7 @@ class LoopDriver(Node):
         self.v = float(self.declare_parameter('speed', 0.2).value)
         self.w = float(self.declare_parameter('turn_rate', 0.3).value)
         self.pub = self.create_publisher(TwistStamped, '/cmd_vel', 10)
-        self.create_subscription(PoseStamped, '/tb3/ground_truth/pose', self.on_pose, 10)
+        self.create_subscription(Odometry, '/odom', self.on_odom, 10)
         self.pose = None
         self.plan = []
         for _ in range(self.laps):
@@ -51,11 +54,13 @@ class LoopDriver(Node):
         self.done = False
         self.t0 = time.monotonic()
         self.create_timer(0.05, self.tick)
-        self.get_logger().info(f'{self.laps} laps, {len(self.plan)} steps; waiting for ground truth pose')
+        self.get_logger().info(f'{self.laps} laps, {len(self.plan)} steps; steering on odometry; waiting for /odom')
 
-    def on_pose(self, msg):
-        p = msg.pose
-        self.pose = (p.position.x, p.position.y, yaw(p.orientation))
+    def on_odom(self, msg):
+        p = msg.pose.pose
+        x, y, th = p.position.x, p.position.y, yaw(p.orientation)
+        c, s = math.cos(START[2]), math.sin(START[2])
+        self.pose = (START[0] + c * x - s * y, START[1] + s * x + c * y, wrap(START[2] + th))
 
     def send(self, v=0.0, w=0.0):
         cmd = TwistStamped()

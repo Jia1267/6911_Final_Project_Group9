@@ -1,0 +1,102 @@
+[INFO] [1797206052.765928229] [slam_landmark_observer]: Waiting for camera info and /vision_<color>/corners
+[INFO] [1797206062.750465637] [slam_landmark_observer]: measurements so far: red=12, green=74, yellow=0, magenta=0
+[INFO] [1797206076.302398214] [slam_landmark_observer]: measurements so far: red=38, green=74, yellow=0, magenta=0
+[INFO] [1797206091.373358585] [slam_landmark_observer]: measurements so far: red=179, green=74, yellow=0, magenta=0
+[INFO] [1797206105.108110051] [slam_landmark_observer]: measurements so far: red=381, green=74, yellow=0, magenta=0
+[INFO] [1797206120.244615113] [slam_landmark_observer]: measurements so far: red=479, green=178, yellow=0, magenta=0
+[INFO] [1797206133.999295604] [slam_landmark_observer]: measurements so far: red=479, green=180, yellow=0, magenta=0
+[INFO] [1797206149.151960290] [slam_landmark_observer]: measurements so far: red=567, green=251, yellow=0, magenta=0
+[INFO] [1797206162.615135701] [slam_landmark_observer]: measurements so far: red=567, green=553, yellow=0, magenta=0
+[INFO] [1797206177.173969631] [slam_landmark_observer]: measurements so far: red=567, green=595, yellow=0, magenta=0
+[INFO] [1797206190.861714609] [slam_landmark_observer]: measurements so far: red=567, green=595, yellow=0, magenta=0
+[INFO] [1797206204.810932655] [slam_landmark_observer]: measurements so far: red=615, green=595, yellow=0, magenta=0
+[INFO] [1797206219.917578209] [slam_landmark_observer]: measurements so far: red=615, green=698, yellow=0, magenta=0
+[INFO] [1797206233.514274197] [slam_landmark_observer]: measurements so far: red=615, green=698, yellow=0, magenta=0
+[INFO] [1797206248.205376867] [slam_landmark_observer]: measurements so far: red=615, green=698, yellow=0, magenta=0
+[INFO] [1797206261.667414029] [slam_landmark_observer]: measurements so far: red=615, green=698, yellow=0, magenta=0
+[INFO] [1797206276.296433367] [slam_landmark_observer]: measurements so far: red=615, green=698, yellow=159, magenta=0
+[INFO] [1797206289.766536331] [slam_landmark_observer]: measurements so far: red=615, green=698, yellow=461, magenta=0
+[INFO] [1797206304.718973692] [slam_landmark_observer]: measurements so far: red=615, green=698, yellow=764, magenta=0
+[INFO] [1797206319.458594285] [slam_landmark_observer]: measurements so far: red=615, green=698, yellow=1011, magenta=0
+[INFO] [1797206335.531292051] [slam_landmark_observer]: measurements so far: red=615, green=698, yellow=1011, magenta=107
+[INFO] [1797206351.467946057] [slam_landmark_observer]: measurements so far: red=615, green=698, yellow=1116, magenta=107
+[INFO] [1797206367.587096723] [slam_landmark_observer]: measurements so far: red=615, green=698, yellow=1116, magenta=379
+[INFO] [1797206382.357810019] [slam_landmark_observer]: measurements so far: red=615, green=698, yellow=1116, magenta=682
+[INFO] [1797206398.860572073] [slam_landmark_observer]: measurements so far: red=615, green=698, yellow=1116, magenta=747
+[INFO] [1797206413.651636660] [slam_landmark_observer]: measurements so far: red=615, green=698, yellow=1119, magenta=747
+[INFO] [1797206429.611357026] [slam_landmark_observer]: measurements so far: red=615, green=698, yellow=1222, magenta=853
+[INFO] [1797206444.350633764] [slam_landmark_observer]: measurements so far: red=615, green=698, yellow=1222, magenta=853
+[INFO] [1797206460.492380645] [slam_landmark_observer]: measurements so far: red=615, green=698, yellow=1222, magenta=853
+[INFO] [1797206474.891577090] [slam_landmark_observer]: measurements so far: red=615, green=698, yellow=1222, magenta=853
+[INFO] [1797206490.295160385] [slam_landmark_observer]: measurements so far: red=635, green=698, yellow=1222, magenta=853
+[INFO] [1797206504.512912274] [slam_landmark_observer]: measurements so far: red=707, green=698, yellow=1222, magenta=853
+[INFO] [1797206520.212735066] [slam_landmark_observer]: measurements so far: red=872, green=698, yellow=1222, magenta=853
+[INFO] [1797206534.355446685] [slam_landmark_observer]: measurements so far: red=1089, green=698, yellow=1222, magenta=853
+[INFO] [1797206548.538229560] [slam_landmark_observer]: measurements so far: red=1135, green=803, yellow=1222, magenta=853
+[INFO] [1797206563.997434002] [slam_landmark_observer]: measurements so far: red=1153, green=803, yellow=1222, magenta=853
+[INFO] [1797206578.264738158] [slam_landmark_observer]: measurements so far: red=1224, green=964, yellow=1222, magenta=853
+[INFO] [1797206593.643525513] [slam_landmark_observer]: measurements so far: red=1224, green=1268, yellow=1222, magenta=853
+[INFO] [1797206607.828887417] [slam_landmark_observer]: measurements so far: red=1224, green=1531, yellow=1222, magenta=853
+[INFO] [1797206623.367026067] [slam_landmark_observer]: measurements so far: red=1224, green=1531, yellow=1222, magenta=853
+[INFO] [1797206637.451868888] [slam_landmark_observer]: measurements so far: red=1288, green=1535, yellow=1222, magenta=853
+[INFO] [1797206652.769514093] [slam_landmark_observer]: measurements so far: red=1288, green=1635, yellow=1222, magenta=853
+[INFO] [1797206666.766483905] [slam_landmark_observer]: measurements so far: red=1288, green=1635, yellow=1222, magenta=853
+[INFO] [1797206682.172221702] [slam_landmark_observer]: measurements so far: red=1288, green=1635, yellow=1222, magenta=853
+[INFO] [1797206696.134232479] [slam_landmark_observer]: measurements so far: red=1288, green=1635, yellow=1228, magenta=853
+[INFO] [1797206711.325857114] [slam_landmark_observer]: measurements so far: red=1288, green=1635, yellow=1423, magenta=853
+[INFO] [1797206725.346510742] [slam_landmark_observer]: measurements so far: red=1288, green=1635, yellow=1722, magenta=853
+[INFO] [1797206741.104386143] [slam_landmark_observer]: measurements so far: red=1288, green=1635, yellow=2025, magenta=853
+[INFO] [1797206755.762249509] [slam_landmark_observer]: measurements so far: red=1288, green=1635, yellow=2196, magenta=949
+[INFO] [1797206771.912034818] [slam_landmark_observer]: measurements so far: red=1288, green=1635, yellow=2196, magenta=959
+[INFO] [1797206786.553498593] [slam_landmark_observer]: measurements so far: red=1288, green=1635, yellow=2300, magenta=1023
+[INFO] [1797206802.755691146] [slam_landmark_observer]: measurements so far: red=1288, green=1635, yellow=2300, magenta=1324
+[INFO] [1797206818.005830992] [slam_landmark_observer]: measurements so far: red=1288, green=1635, yellow=2300, magenta=1627
+[INFO] [1797206834.254862966] [slam_landmark_observer]: measurements so far: red=1288, green=1635, yellow=2300, magenta=1812
+[INFO] [1797206849.095460540] [slam_landmark_observer]: measurements so far: red=1288, green=1635, yellow=2394, magenta=1812
+[INFO] [1797206865.484880421] [slam_landmark_observer]: measurements so far: red=1288, green=1635, yellow=2406, magenta=1918
+[INFO] [1797206880.684068305] [slam_landmark_observer]: measurements so far: red=1288, green=1635, yellow=2406, magenta=1918
+[INFO] [1797206896.833815382] [slam_landmark_observer]: measurements so far: red=1288, green=1635, yellow=2406, magenta=1918
+[INFO] [1797206911.077245412] [slam_landmark_observer]: measurements so far: red=1288, green=1635, yellow=2406, magenta=1918
+[INFO] [1797206926.652147977] [slam_landmark_observer]: measurements so far: red=1311, green=1635, yellow=2406, magenta=1918
+[INFO] [1797206940.777607828] [slam_landmark_observer]: measurements so far: red=1380, green=1635, yellow=2406, magenta=1918
+[INFO] [1797206954.937365320] [slam_landmark_observer]: measurements so far: red=1529, green=1635, yellow=2406, magenta=1918
+[INFO] [1797206970.347651479] [slam_landmark_observer]: measurements so far: red=1711, green=1635, yellow=2406, magenta=1918
+[INFO] [1797206984.542129426] [slam_landmark_observer]: measurements so far: red=1711, green=1726, yellow=2406, magenta=1918
+[INFO] [1797207000.111530936] [slam_landmark_observer]: measurements so far: red=1792, green=1726, yellow=2406, magenta=1918
+[INFO] [1797207014.341144255] [slam_landmark_observer]: measurements so far: red=1795, green=1945, yellow=2406, magenta=1918
+[INFO] [1797207029.917853149] [slam_landmark_observer]: measurements so far: red=1795, green=2211, yellow=2406, magenta=1918
+[INFO] [1797207044.130300094] [slam_landmark_observer]: measurements so far: red=1795, green=2468, yellow=2406, magenta=1918
+[INFO] [1797207059.679344310] [slam_landmark_observer]: measurements so far: red=1795, green=2468, yellow=2406, magenta=1918
+[INFO] [1797207073.820734635] [slam_landmark_observer]: measurements so far: red=1859, green=2540, yellow=2406, magenta=1918
+[INFO] [1797207089.344578025] [slam_landmark_observer]: measurements so far: red=1859, green=2559, yellow=2406, magenta=1918
+[INFO] [1797207103.263427610] [slam_landmark_observer]: measurements so far: red=1859, green=2559, yellow=2406, magenta=1918
+[INFO] [1797207118.688659088] [slam_landmark_observer]: measurements so far: red=1859, green=2559, yellow=2406, magenta=1918
+[INFO] [1797207132.653661181] [slam_landmark_observer]: measurements so far: red=1859, green=2559, yellow=2413, magenta=1918
+[INFO] [1797207148.016223702] [slam_landmark_observer]: measurements so far: red=1859, green=2559, yellow=2620, magenta=1918
+[INFO] [1797207162.269368917] [slam_landmark_observer]: measurements so far: red=1859, green=2559, yellow=2888, magenta=1918
+[INFO] [1797207178.393591332] [slam_landmark_observer]: measurements so far: red=1859, green=2559, yellow=3149, magenta=1918
+[INFO] [1797207193.179540882] [slam_landmark_observer]: measurements so far: red=1859, green=2559, yellow=3231, magenta=1977
+[INFO] [1797207209.331049757] [slam_landmark_observer]: measurements so far: red=1859, green=2559, yellow=3231, magenta=1977
+[INFO] [1797207224.121642181] [slam_landmark_observer]: measurements so far: red=1859, green=2559, yellow=3322, magenta=2039
+[INFO] [1797207240.311435182] [slam_landmark_observer]: measurements so far: red=1859, green=2559, yellow=3322, magenta=2291
+[INFO] [1797207255.211663560] [slam_landmark_observer]: measurements so far: red=1859, green=2559, yellow=3322, magenta=2555
+[INFO] [1797207271.251241929] [slam_landmark_observer]: measurements so far: red=1859, green=2559, yellow=3322, magenta=2646
+[INFO] [1797207286.120332724] [slam_landmark_observer]: measurements so far: red=1859, green=2559, yellow=3407, magenta=2646
+Traceback (most recent call last):
+  File "/mnt/f/F/School/Columbia/Fall26/Topics/Final Project/ros/landmark_observer.py", line 84, in <module>
+    main()
+  File "/mnt/f/F/School/Columbia/Fall26/Topics/Final Project/ros/landmark_observer.py", line 74, in main
+    rclpy.spin(node)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+    executor.spin_once()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 785, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException

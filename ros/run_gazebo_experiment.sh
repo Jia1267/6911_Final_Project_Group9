@@ -113,7 +113,7 @@ sleep 5
 echo "[run] starting landmark observer and the live plot"
 cd "$HERE"
 start_bg observer python3 landmark_observer.py --ros-args -p use_sim_time:=true
-start_bg live_plot python3 live_plot.py --ros-args -p use_sim_time:=true
+start_bg live_plot python3 live_plot.py --ros-args -p use_sim_time:=true -p save:="$OUT/live_final.png"
 start_recording
 
 echo "[run] starting rosbag"

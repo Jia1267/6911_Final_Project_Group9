@@ -1,0 +1,75 @@
+{
+  "odom_noise": {
+    "trans_frac": 0.006061212507599734,
+    "rot_frac": 0.005075794304661866,
+    "rot_per_m": 0.002238002969694994,
+    "floor_xy": 0.002,
+    "floor_th": 0.002
+  },
+  "poses": 1691,
+  "observations": 634,
+  "iterations": 9,
+  "odom_rmse": 1.24852739914952,
+  "slam_rmse": 0.04856179399314125,
+  "odom_final_m": 2.411358643904941,
+  "slam_final_m": 0.06727106419458186,
+  "first_circuit_pose": 634,
+  "return_sighting_pose": {
+    "red": 1157,
+    "green": 1230,
+    "yellow": 1447,
+    "magenta": 1589
+  },
+  "cost0": 5977494.0397684155,
+  "cost": 822.1645709520276,
+  "landmarks": {
+    "red": {
+      "obs": 164,
+      "est": [
+        8.509964312569288,
+        -5.022878167581839
+      ],
+      "err_first": 0.060407484368667934,
+      "err_odom_avg": 1.300665995869099,
+      "err_slam": 0.02495391906857835,
+      "err_odom_first_circuit": 0.5883866283472922,
+      "err_slam_first_circuit": 0.024115492301747643
+    },
+    "green": {
+      "obs": 130,
+      "est": [
+        8.535066108798437,
+        5.015712960182089
+      ],
+      "err_first": 0.07556118748624421,
+      "err_odom_avg": 1.7065907652162067,
+      "err_slam": 0.03842563082042724,
+      "err_odom_first_circuit": 0.22685106680683345,
+      "err_slam_first_circuit": 0.06083615319924352
+    },
+    "yellow": {
+      "obs": 200,
+      "est": [
+        -11.463058927873094,
+        5.0767194764335715
+      ],
+      "err_first": 0.9940644580858534,
+      "err_odom_avg": 2.2738035970844326,
+      "err_slam": 0.08514999045288608,
+      "err_odom_first_circuit": 1.0148213890753812,
+      "err_slam_first_circuit": 0.12605266009500454
+    },
+    "magenta": {
+      "obs": 140,
+      "est": [
+        -11.490679588539018,
+        -4.941115993732389
+      ],
+      "err_first": 1.1942193250148398,
+      "err_odom_avg": 2.461173401015866,
+      "err_slam": 0.05961708030360156,
+      "err_odom_first_circuit": 1.1800962821976435,
+      "err_slam_first_circuit": 0.07481822917643918
+    }
+  }
+}

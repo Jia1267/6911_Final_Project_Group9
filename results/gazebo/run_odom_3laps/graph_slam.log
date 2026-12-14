@@ -1,0 +1,14 @@
+1691 pose nodes, 1690 odometry factors, 634 observations (red=164, green=130, yellow=200, magenta=140)
+odometry noise model: trans_frac=0.0061, rot_frac=0.0051, rot_per_m=0.0022, floor_xy=0.0020, floor_th=0.0020
+
+landmark    obs  first-sight   odom-avg  slam lap1  graph-slam  (error, m)
+red         164        0.060      1.301      0.024       0.025
+green       130        0.076      1.707      0.061       0.038
+yellow      200        0.994      2.274      0.126       0.085
+magenta     140        1.194      2.461      0.075       0.060
+
+trajectory RMSE: odometry 1.249 m -> graph-slam 0.049 m
+error at the last pose: odometry 2.411 m -> graph-slam 0.067 m
+first circuit ends at pose 634; return sightings at red=1157, green=1230, yellow=1447, magenta=1589
+final solve: 9 LM iterations, cost 5.98e+06 -> 822
+results written to /mnt/f/F/School/Columbia/Fall26/Topics/Final Project/results/gazebo/run_odom_3laps

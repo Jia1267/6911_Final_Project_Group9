@@ -1,0 +1,75 @@
+{
+  "odom_noise": {
+    "trans_frac": 0.005796885259661215,
+    "rot_frac": 0.005874359154592467,
+    "rot_per_m": 0.0021963733443511107,
+    "floor_xy": 0.002,
+    "floor_th": 0.002
+  },
+  "poses": 1040,
+  "observations": 298,
+  "iterations": 8,
+  "odom_rmse": 0.8151885791589515,
+  "slam_rmse": 0.04848619034565777,
+  "odom_final_m": 1.5837029355329924,
+  "slam_final_m": 0.09136087723066615,
+  "first_circuit_pose": 621,
+  "return_sighting_pose": {
+    "red": 554,
+    "green": 628,
+    "yellow": 819,
+    "magenta": 897
+  },
+  "cost0": 670436.2454041286,
+  "cost": 333.81868604364587,
+  "landmarks": {
+    "red": {
+      "obs": 102,
+      "est": [
+        8.484354900606627,
+        -5.009735423011829
+      ],
+      "err_first": 0.04790614451327494,
+      "err_odom_avg": 0.6032454850875414,
+      "err_slam": 0.01842681731194419,
+      "err_odom_first_circuit": 0.5266167015405336,
+      "err_slam_first_circuit": 0.01873687596830027
+    },
+    "green": {
+      "obs": 45,
+      "est": [
+        8.533799234367345,
+        5.014200444333448
+      ],
+      "err_first": 0.18232653930928439,
+      "err_odom_avg": 0.8147242698184426,
+      "err_slam": 0.03666116287143776,
+      "err_odom_first_circuit": 0.21503537756992092,
+      "err_slam_first_circuit": 0.0462885397879698
+    },
+    "yellow": {
+      "obs": 106,
+      "est": [
+        -11.47000388703677,
+        5.082941491376471
+      ],
+      "err_first": 0.982984993313418,
+      "err_odom_avg": 1.6424470318603535,
+      "err_slam": 0.08819896702714888,
+      "err_odom_first_circuit": 1.0157786532985549,
+      "err_slam_first_circuit": 0.0651820476120513
+    },
+    "magenta": {
+      "obs": 45,
+      "est": [
+        -11.529978975839045,
+        -4.923955216298299
+      ],
+      "err_first": 1.1269763198678078,
+      "err_odom_avg": 1.7324111043033947,
+      "err_slam": 0.0817407372158863,
+      "err_odom_first_circuit": 1.1533618506134524,
+      "err_slam_first_circuit": 0.05620291236961881
+    }
+  }
+}

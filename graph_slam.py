@@ -393,7 +393,11 @@ def run(data, out, snapshot=40, label=''):
 
     # Re-solve along the path, and also exactly at each return sighting and at
     # the end of the first circuit, so those events land on a sample.
+    # A driver that steers on ground truth passes the corners on the true path;
+    # one that steers on odometry passes them on the odometry path.
     circuit_n = circuit_end_index(gt)
+    if circuit_n is None:
+        circuit_n = circuit_end_index(odom)
     returns = return_sightings(obs)
     schedule = list(range(snapshot, N, snapshot)) + [N]
     if circuit_n is not None and snapshot < circuit_n < N:
