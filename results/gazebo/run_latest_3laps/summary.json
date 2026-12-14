@@ -1,0 +1,75 @@
+{
+  "odom_noise": {
+    "trans_frac": 0.006097062825413006,
+    "rot_frac": 0.005177214321248918,
+    "rot_per_m": 0.002365885846994287,
+    "floor_xy": 0.002,
+    "floor_th": 0.002
+  },
+  "poses": 1701,
+  "observations": 640,
+  "iterations": 8,
+  "odom_rmse": 1.2328256634293688,
+  "slam_rmse": 0.02111921382579441,
+  "odom_final_m": 2.3787557809334716,
+  "slam_final_m": 0.031929020007889476,
+  "first_circuit_pose": 632,
+  "return_sighting_pose": {
+    "red": 1160,
+    "green": 1236,
+    "yellow": 1455,
+    "magenta": 1598
+  },
+  "cost0": 5936254.105357758,
+  "cost": 743.4591434988192,
+  "landmarks": {
+    "red": {
+      "obs": 165,
+      "est": [
+        8.48565276242139,
+        -5.013752980422297
+      ],
+      "err_first": 0.036944324751282585,
+      "err_odom_avg": 1.2840532036654935,
+      "err_slam": 0.019874297387157437,
+      "err_odom_first_circuit": 0.5675182745519708,
+      "err_slam_first_circuit": 0.01992280526361308
+    },
+    "green": {
+      "obs": 132,
+      "est": [
+        8.519859073273734,
+        5.002953327323174
+      ],
+      "err_first": 0.18597565430085944,
+      "err_odom_avg": 1.723961951010182,
+      "err_slam": 0.02007747328648059,
+      "err_odom_first_circuit": 0.21072257136856498,
+      "err_slam_first_circuit": 0.023028036346813566
+    },
+    "yellow": {
+      "obs": 200,
+      "est": [
+        -11.479094532844046,
+        5.040264688399373
+      ],
+      "err_first": 0.953111912662516,
+      "err_odom_avg": 2.2399940852420674,
+      "err_slam": 0.045368311506019755,
+      "err_odom_first_circuit": 0.9800954822577603,
+      "err_slam_first_circuit": 0.1288224939461193
+    },
+    "magenta": {
+      "obs": 143,
+      "est": [
+        -11.512395467425698,
+        -4.976737636693202
+      ],
+      "err_first": 0.9573022490374298,
+      "err_odom_avg": 2.4384085565544593,
+      "err_slam": 0.02635877765221659,
+      "err_odom_first_circuit": 1.129448096074686,
+      "err_slam_first_circuit": 0.1156577626231358
+    }
+  }
+}

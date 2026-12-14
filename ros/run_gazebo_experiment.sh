@@ -14,6 +14,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUT=${2:-"$HERE/../results/gazebo/run_$(date +%Y%m%d_%H%M%S)"}
 mkdir -p "$OUT"
 OUT="$(cd "$OUT" && pwd)"
+[ ! -e "$OUT/bag" ] || { echo "[run] $OUT/bag already exists; use a new output folder"; exit 1; }
 
 source /opt/ros/jazzy/setup.bash
 source "${ROS2_WS:-$HOME/ros2_ws}/install/setup.bash"

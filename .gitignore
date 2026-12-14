@@ -8,3 +8,11 @@ report/
 # Raw rosbags (tens of MB each); run.npz, logs and figures are kept
 *.mcap
 *.db3
+bag/
+
+# Videos: only the final 4-minute demo goes on GitHub
+*.mp4
+*.webm
+*.mkv
+*.mov
+!/Recording_6x.mp4
